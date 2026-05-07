@@ -1,0 +1,14 @@
+Pergunta: 
+Cite as diferenças e dê exemplos práticos para cada um dos itens abaixo:
+
+- View
+- Table-valued Function
+- Stored Procedure
+- Trigger
+
+Resposta:
+
+View: consulta salva e virtual sobre tabelas, sem dados próprios. Ex.: CREATE VIEW vwClientes AS SELECT Id, Nome FROM Clientes WHERE Ativo = 1;
+Table-valued Function: função que retorna tabela e pode ser usada em SELECT. Ex.: CREATE FUNCTION fnPedidosCliente(@clienteId INT) RETURNS TABLE AS RETURN SELECT * FROM Pedidos WHERE ClienteId=@clienteId;
+Stored Procedure: rotina que executa comandos (DML/DDL), pode retornar múltiplos resultsets e parâmetros de saída. Ex.: CREATE PROC spAtualizaSaldo @id INT, @valor DECIMAL AS UPDATE Contas SET Saldo+=@valor WHERE Id=@id;
+Trigger: código que dispara automaticamente em eventos de tabela (INSERT/UPDATE/DELETE). Ex.: CREATE TRIGGER trLogPedidos ON Pedidos AFTER INSERT AS INSERT INTO LogPedidos(...) SELECT ... FROM inserted;
